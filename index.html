@@ -1,0 +1,280 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyDivas | @Diva_Boss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --of-blue: #00aff0;
+            --of-dark: #121212;
+            --of-border: #242526;
+        }
+
+        body {
+            background-color: var(--of-dark);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size: 24px"><text y="24">💄</text></svg>'), auto;
+        }
+
+        .header-of {
+            background-color: #1a1a1a;
+            border-bottom: 1px solid var(--of-border);
+        }
+
+        .btn-of {
+            background-color: var(--of-blue);
+            transition: opacity 0.2s;
+        }
+
+        .btn-of:hover {
+            opacity: 0.9;
+        }
+
+        .profile-pic-container {
+            margin-top: -60px;
+            padding: 4px;
+            background-color: var(--of-dark);
+            border-radius: 50%;
+        }
+
+        .blur-post {
+            filter: blur(15px);
+            transition: all 0.3s;
+        }
+
+        .blur-container:hover .blur-post {
+            filter: blur(10px);
+        }
+
+        .verified-icon {
+            fill: var(--of-blue);
+        }
+
+        #runaway-btn {
+            transition: all 0.1s ease;
+        }
+
+        .heart-fly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: flyUp 2s ease-out forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-500px) scale(2); opacity: 0; }
+        }
+
+        .stats-grid div {
+            border-right: 1px solid var(--of-border);
+        }
+        .stats-grid div:last-child {
+            border-right: none;
+        }
+
+        #chat-sidebar {
+            background: #1a1a1a;
+            border-left: 1px solid var(--of-border);
+        }
+    </style>
+</head>
+<body class="flex justify-center">
+
+    <div class="w-full max-w-xl min-h-screen border-x border-[#242526]">
+        
+        <!-- HEADER -->
+        <header class="header-of sticky top-0 z-50 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <button class="text-2xl">←</button>
+                <div>
+                    <h1 class="font-bold text-lg flex items-center gap-1">
+                        Diva Prenses 
+                        <svg class="verified-icon" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7l-3.3-3.3 1.4-1.4 1.9 1.9 4.6-4.6 1.4 1.4-6 6z"/></svg>
+                    </h1>
+                    <p class="text-xs text-gray-500"><span id="post-count">4.281</span> Gönderi • <span id="like-count">1.5M</span> Beğeni</p>
+                </div>
+            </div>
+            <button class="text-2xl">⋮</button>
+        </header>
+
+        <!-- BANNER -->
+        <div class="h-48 bg-gradient-to-r from-blue-400 to-pink-500 w-full relative">
+            <div class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div class="px-4 pb-4">
+            <div class="flex justify-between items-start">
+                <div class="profile-pic-container">
+                    <img src="https://i.imgur.com/t431lXm.jpeg" class="w-32 h-32 rounded-full object-cover border-4 border-[#121212]">
+                </div>
+                <div class="mt-4 flex gap-2">
+                    <button class="p-2 rounded-full border border-gray-600">
+                        <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                    </button>
+                    <button class="p-2 rounded-full border border-gray-600">⭐️</button>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h2 class="text-xl font-bold flex items-center gap-1">
+                    Diva Prenses 
+                    <svg class="verified-icon" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7l-3.3-3.3 1.4-1.4 1.9 1.9 4.6-4.6 1.4 1.4-6 6z"/></svg>
+                </h2>
+                <p class="text-gray-500 text-sm">@Diva_Prenses_Official</p>
+                
+                <div class="mt-4 text-[15px] space-y-2">
+                    <p>✨ Hayatımı sadece en sadık hayranlarımla (aşkolarımla) paylaşıyorum! 💅</p>
+                    <p>☕️ Her sabah dedikodu seansı & filtreli selfieler.</p>
+                    <p class="text-blue-400">wishlist.com/diva-hediye-listesi</p>
+                </div>
+
+                <div class="flex gap-4 mt-4 text-sm text-gray-500">
+                    <p>📍 İstanbul, Türkiye</p>
+                    <p>🔗 onlydivas.com/divaprenses</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABONELİK -->
+        <div class="p-4 border-y border-gray-800">
+            <h3 class="text-xs font-bold text-gray-500 mb-4 uppercase tracking-widest">Abonelik Bilgisi</h3>
+            <div class="rounded-xl border border-blue-500 p-4 flex justify-between items-center bg-[#1e2a33]">
+                <div>
+                    <p class="font-bold">ABONELİK</p>
+                    <p class="text-sm">Ücretsiz (Şimdilik! 💋)</p>
+                </div>
+                <button onclick="triggerLove()" class="btn-of text-white font-bold py-2 px-8 rounded-full uppercase text-sm">
+                    Abone Ol
+                </button>
+            </div>
+        </div>
+
+        <!-- POSTS SECTION -->
+        <div class="mt-2">
+            <div class="flex border-b border-gray-800">
+                <div class="flex-1 text-center py-4 border-b-2 border-blue-500 font-bold text-blue-500">4.2k GÖNDERİ</div>
+                <div class="flex-1 text-center py-4 text-gray-500 font-bold">1.2k MEDYA</div>
+            </div>
+
+            <!-- BLURRED POST -->
+            <div class="p-4 border-b border-gray-800">
+                <div class="flex items-center gap-3 mb-3">
+                    <img src="https://i.imgur.com/t431lXm.jpeg" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <p class="font-bold text-sm">Diva Prenses</p>
+                        <p class="text-xs text-gray-500">2 saat önce</p>
+                    </div>
+                </div>
+                <p class="text-sm mb-3 italic">Bugün kendimi çok feminen ve slay hissediyorum... Detaylar sadece abonelere özel! 💄💖</p>
+                
+                <div class="blur-container relative rounded-xl overflow-hidden cursor-pointer" onclick="triggerLove()">
+                    <img src="https://i.imgur.com/t431lXm.jpeg" class="w-full h-80 object-cover blur-post">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/40">
+                        <span class="text-4xl mb-2">🔒</span>
+                        <p class="font-bold text-white shadow-lg">Görmek için tıklayın</p>
+                        <p class="text-xs bg-blue-500 px-3 py-1 rounded-full mt-2">VIP ÖZEL</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-6 mt-4 text-gray-400">
+                    <button class="flex items-center gap-1 hover:text-red-500">❤️ 524</button>
+                    <button class="flex items-center gap-1">💬 48</button>
+                    <button class="flex items-center gap-1">💰 Bahşiş</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- KAÇAN BUTON ALANI -->
+        <div class="h-40 flex items-center justify-center relative overflow-hidden">
+            <button id="runaway-btn" class="bg-gray-800 text-gray-500 text-[10px] px-4 py-2 rounded border border-gray-700 absolute">
+                Aboneliği İptal Et ve Erkekliğe Geri Dön
+            </button>
+        </div>
+
+    </div>
+
+    <!-- SAĞ SİDEBAR (Masaüstü için taklit) -->
+    <div id="chat-sidebar" class="hidden lg:block w-80 h-screen sticky top-0 p-4">
+        <h3 class="font-bold text-gray-400 mb-4 flex items-center gap-2 uppercase text-xs">
+             <span class="w-2 h-2 bg-green-500 rounded-full"></span> Canlı Sohbet
+        </h3>
+        <div id="chat-messages" class="space-y-4 text-xs">
+            <!-- JS ile mesajlar akacak -->
+        </div>
+    </div>
+
+    <script>
+        // 1. Sayaçları sürekli arttır
+        setInterval(() => {
+            const likeCount = document.getElementById('like-count');
+            let current = parseFloat(likeCount.innerText.replace('M', ''));
+            likeCount.innerText = (current + 0.01).toFixed(2) + 'M';
+        }, 3000);
+
+        // 2. Kaçan Buton Mantığı
+        const runawayBtn = document.getElementById('runaway-btn');
+        runawayBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            this.style.position = 'fixed';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+            this.innerText = "Dönüş Yok Bebişim! 💅";
+            this.style.color = "#00aff0";
+        });
+
+        // 3. Tıklayınca kalp fışkırtma
+        function triggerLove() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-fly';
+                    heart.innerHTML = ['💋', '💖', '💍', '💅', '💸'][Math.floor(Math.random() * 5)];
+                    heart.style.left = (Math.random() * 100) + 'vw';
+                    heart.style.bottom = '0';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+            alert("VIP İÇERİK KİLİDİ AÇILAMADI! 🛑 \n\nLütfen arkadaşına bir paket oje veya ruj göndererek üyeliğini aktifleştir tatlım! 💄");
+        }
+
+        // 4. Sahte Sohbet Akışı
+        const chatContainer = document.getElementById('chat-messages');
+        const fanMessages = [
+            "Mehmet: Diva hanım bugün çok yakıyorsunuz!",
+            "Ahmet: Bu fotoğraf için 50 TL feda olsun!",
+            "Hüseyin: Gerçekten erkek olduğun iddiaları yalanmış, tam bir kraliçesin!",
+            "Can: O dudak dolgusu mu gerçek mi? 😍",
+            "Mert: VIP kanala nasıl girerim admin?",
+            "Anonim: Maskülenlik %0, Feminenlik %100! 💅",
+            "Yıkık_7: Beni de gör prenses..."
+        ];
+
+        function addChatMessage() {
+            const msg = document.createElement('p');
+            msg.className = 'text-gray-400 opacity-0 transform translate-y-2 transition-all duration-500';
+            msg.innerHTML = `<span class="text-blue-400 font-bold">${fanMessages[Math.floor(Math.random() * fanMessages.length)]}</span>`;
+            chatContainer.prepend(msg);
+            setTimeout(() => {
+                msg.classList.remove('opacity-0', 'translate-y-2');
+            }, 100);
+            if(chatContainer.children.length > 8) chatContainer.removeChild(chatContainer.lastChild);
+        }
+
+        setInterval(addChatMessage, 2500);
+        addChatMessage();
+        addChatMessage();
+    </script>
+</body>
+</html>
+
+```
